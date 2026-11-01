@@ -15,7 +15,7 @@ flowchart TB
         ROUTER["HTTP Router<br/>/api/finance / investment / agent / vault / today"]:::api
         READAPI["Query handlers<br/>Finance / Investment / Today / System"]:::api
         WRITEAPI["Durable operation handlers<br/>Finance / Research / Return pin / Vault / Writeback"]:::api
-        REVIEWS["ReviewService<br/>计划任务、恢复、退避"]:::api
+        REVIEWS["ReviewService<br/>主动研究、恢复、保存退避"]:::api
         AGENTGW["Agent Gateway<br/>稳定代理子集"]:::api
     end
 
@@ -25,12 +25,13 @@ flowchart TB
         subgraph READPACKAGES["读模型与计算"]
             direction LR
             FINANCE["finance-core / finance-cache<br/>holdingreturns"]:::domain
-            INVEST["researchcards / researchfacts / researchstore<br/>valuationstore / fundpool / watchlist-cache"]:::domain
+            INVEST["investmentresearch / researchstore / researchfacts<br/>valuationstore / fundpool / watchlist-cache"]:::domain
             RETURNS["returnanalysis / returnhistory"]:::domain
             BRIEFING["briefing"]:::domain
             MARKET["marketdata / westockadapter"]:::domain
         end
         FINWRITES["finance-writes<br/>append / correction / void"]:::domain
+        ENGINE["internal/researchengine<br/>独立方法 / 来源 / 计算 / 预算"]:::domain
         ASSETSTORE["assetstore<br/>锁、Git 预检、限定提交"]:::store
         DOMAINREAD --> FINANCE
         DOMAINREAD --> INVEST
@@ -39,10 +40,11 @@ flowchart TB
         DOMAINREAD --> MARKET
     end
 
-    subgraph STATE["personal-os var/：本机运行态"]
+    subgraph STATE["personal-os var/：分类维护，任务与历史需保全"]
         direction LR
         FINDB["cache/finance.sqlite"]:::runtime
         REVIEWDB["automation/reviews.sqlite"]:::runtime
+        CORESTATE["research-core/<br/>检查点 / 模型原始回复 / 授权 / 用量"]:::runtime
         HISTORYDB["history/return-analysis.sqlite"]:::runtime
         OTHERCACHE["briefing / research / quote caches"]:::runtime
     end
@@ -50,6 +52,7 @@ flowchart TB
     VAULT["personal-assets Git Vault<br/>Durable Source of Truth"]:::asset
     AGENT["personal-agent :7101<br/>通用 Agent Runtime"]:::agent
     WESTOCK["WeStock Node CLI<br/>外部行情与研究数据"]:::external
+    SYNTH["personal-agent 受控 Python 子进程<br/>matrix.investment.synthesis<br/>每次最多一次模型综合"]:::agent
 
     USER --> MAC
     CLIENT --> ROUTER
@@ -62,7 +65,9 @@ flowchart TB
     WRITEAPI --> FINWRITES
     WRITEAPI -->|"API-owned research / return pin / Vault writes"| ASSETSTORE
     FINWRITES --> ASSETSTORE
-    REVIEWS --> AGENTGW
+    REVIEWS --> ENGINE
+    ENGINE -->|"冻结事实 / 契约 / 授权"| SYNTH
+    ENGINE --> CORESTATE
     REVIEWS -->|"研究结果持久化"| WRITEAPI
     AGENTGW -->|"JWT + HTTP/SSE"| AGENT
     AGENT -->|"Tool Provider / Vault / Writeback callback"| ROUTER

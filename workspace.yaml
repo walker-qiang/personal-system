@@ -6,6 +6,7 @@ policy:
   submodule_policy: do_not_use_by_default
   docs_language: zh-CN
   runtime_state_tracked: false
+  runtime_preservation_policy: docs/runtime-data-lifecycle.md
 projects:
   - name: personal-system
     path: .
@@ -31,17 +32,17 @@ projects:
     completion: usable
     long_term: true
     role: finance and investment operating app and product/API entrypoint for the independent Agent
-    scope: finance snapshots, manual-first stock/fund V3 research, watchlists, fund pool, cache/status checks, Agent HTTP/SSE proxy
-    next: 按授权范围、资料权限和预算完成真实 V3 连续复查；正常使用由 App 托管 API/Agent 生命周期
+    scope: finance snapshots, manual-first method-driven stock/fund research, watchlists, fund pool, cache/status checks, Agent HTTP/SSE proxy
+    next: 第一批已提交并安装验收；继续推进期间、范围、反证与改变条件的语义一致性，真实建议质量单独验收
   - name: personal-agent
     path: personal-agent
     git: independent
     status: active
     completion: usable
     long_term: true
-    role: independent Python Agent Runtime and chat/tool service; personal-os consumes it over HTTP/SSE
-    scope: model/tool loop, Runtime operations, approvals, sessions, traces, and Agent application workflows
-    next: 验证引用修复在真实 V3 复查中的效果与成本；所有 durable write 继续经过 personal-os
+    role: independent Python Agent Runtime and chat/tool service; HTTP/SSE for chat and OS-authorized subprocess transport for research synthesis
+    scope: model/tool loop, Runtime operations, approvals, sessions, traces, Agent application workflows, and bounded research synthesis
+    next: 保持受控综合的请求绑定和运行态保全；工程改进不替代真实建议质量验收，所有 durable write 继续经过 personal-os
   - name: personal-tools
     path: personal-tools
     git: independent

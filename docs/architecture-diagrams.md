@@ -4,7 +4,7 @@
 >
 > 基线日期：2026-08-31
 >
-> 运行拓扑校准：2026-10-22，正常产品服务由 App 托管；研究采用主动触发的 V3。
+> 运行拓扑校准：2026-11-01，正常服务由 App 托管；投研采用用户主动触发的方法驱动内核（源码基线 v28）。
 >
 > 范围：`personal-system`、`personal-assets`、`personal-os`、`personal-agent`、`personal-tools`
 
@@ -42,9 +42,16 @@
 正常使用由 macOS App 托管前台 supervisor；退出 App 会停止其托管的 Go API、
 Python Agent 和 ReviewService。开发者显式运行 `tools/dev` 时仍可使用独立的
 `launchd` 后台模式。股票和基金模型研究由用户主动触发，低成本提示不调用模型。
-`personal-os var/` 与 `personal-agent var/`
-中的 SQLite、索引、trace、cache 和 lock 均为可重建或可丢弃运行态，不能取代
-`personal-assets`。`finance.sqlite` 由 `personal-os` 构建，同时保留给
+新研究由 Go 内核核验来源、计算、诊断缺口和保存检查点，再通过受控 Python 子进程
+调用 `matrix.investment.synthesis`，每次最多一次模型综合。通用聊天仍走 Agent Gateway
+与 HTTP/SSE；两条链路不混同。方法/市场覆盖及真实建议质量单独验收，六样本内容审查
+尚未全部通过，本轮工程改进未因图文同步而记为已验收或已部署。
+
+`personal-os var/` 与 `personal-agent var/` 保存不同生命周期的数据：任务、会话、
+检查点、原始模型回复、授权/用量、审计与本地收益历史可能不可重建，必须保全；
+索引和 cache 只有明确重建来源时才可按投影处理，锁文件按进程与锁协议管理。
+具体覆盖与恢复规则见[运行态数据保全与恢复](runtime-data-lifecycle.md)。这些数据均不
+取代 `personal-assets`，但“不进入 Git”不是清理许可。`finance.sqlite` 由 `personal-os` 构建，同时保留给
 `personal-agent finance.*` 工具只读查询的兼容路径。
 
 ## 3. personal-agent 组件
@@ -68,6 +75,9 @@ Python Agent 和 ReviewService。开发者显式运行 `tools/dev` 时仍可使�
 - Skills、RAG 文档和启动时 Memory projection 从 Vault 只读加载；
   Memory / Skill mutation 则经独立 `Vault Client -> /api/vault/* -> AssetStore` 链路。
 
+本节组件图展示 HTTP/SSE 服务和通用 Runtime；投研综合子进程是本仓另一个受控入口，
+在运行拓扑及 OS 组件图中单独标出，不经 LangGraph 调度。
+
 ## 4. personal-os 组件
 
 这张图回答“macOS 产品、Go API、领域包、后台任务和存储边界怎样组合”。
@@ -81,6 +91,10 @@ Python Agent 和 ReviewService。开发者显式运行 `tools/dev` 时仍可使�
 `finance-writes` 调用 AssetStore；Research、收益历史固定、Vault 和 Runtime writeback
 由 `apps/api` 的 operation-specific handlers 编排 AssetStore。纯领域 package 不绕过
 API 自行持久化 Vault。
+
+`internal/researchengine` 拥有方法驱动研究内核，`investmentresearch` 提供版本化契约，
+`researchstore` 校验读取当前协议报告与独立客观资料索引。旧 `researchcards` 和 V3
+执行协议已退出，不作为当前产品回退路径。
 
 ## 5. Agent 读取与 durable mutation
 
@@ -104,8 +118,7 @@ API 自行持久化 Vault。
 - 虚线表示治理约束、只读投影、启动管理或可选接入。
 - 绿色表示 durable asset，蓝色表示 `personal-os`，黄色表示 `personal-agent`。
 - 灰色表示治理、运行态或外部基础能力。
-- 图中 `personal-os` 组件图使用 Mermaid ELK layout，其余图使用默认 flowchart /
-  sequence layout。
+- 图源与 SVG 必须成对更新，沿用各 `.mmd` 中声明的布局。
 
 修改 `.mmd` 后，在工作区根目录重新生成 SVG：
 

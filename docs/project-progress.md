@@ -2,13 +2,16 @@
 
 本文档记录 personal-system 工作区（双机路径不同：`/Users/liqiang/code/personal-system` 与 `/Users/qiang.lilq/personal-system`）下长期目标项目的建设进度。
 
-> 最近核实：2026-10-22（本机 `/Users/qiang.lilq/personal-system`）。
-> 核实方式：Git 状态与远端同步、进程/端口、只读任务统计、Go 测试/静态检查、Agent 默认测试与隔离协议验收、跨仓隔离验收、macOS App Build 与部署。
-> 详细命令和限制见 [本轮验证记录](plans/2026-10-22-v3-stability-and-workspace-status.md)。
-> 本机各仓已 fetch 并完成所需推送；该状态不代表另一台电脑已同步。
+> 最近核实：2026-11-01（本机 `/Users/qiang.lilq/personal-system`）。
+> 实施基线：OS master `291f326`、Agent master `97e7165`；当前交付代码：OS `7d8c288`、Agent `71dc52c`（内核 v28、建议协议 v6）。
+> 核实范围：当前源码、Git 元数据、Go 测试/vet、16 组隔离架构验收、65 项建议协议回归、Agent 37 项定向测试与 Xcode Release 构建；已分仓提交并安装 App，完成零模型轻量 UI/读接口验收；未推送远端，未调用真实模型。
+> [2026-10-22 验证记录](plans/2026-10-22-v3-stability-and-workspace-status.md)仅描述当时机器、版本及测试，不证明当前 master 或安装包状态。
+> 本机状态不代表另一台电脑已同步，也不以本地 remote-tracking ref 证明远端已更新。
 > 已核实但未处理的待办问题见 [已知问题清单](known-issues.md)。
 
 这里的“目标项目”只包括长期维护对象。历史项目只作为迁移来源，不进入主进度表。
+
+详细范围及证据见[第一批实施记录](plans/2026-11-01-research-readiness-and-runtime-consistency-design.md)。
 
 ## 状态口径
 
@@ -22,10 +25,10 @@
 
 | 项目 | 目标定位 | 当前状态 | 已完成 | 未完成 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
-| `personal-system` | 顶层 workspace / governance 仓，维护系统规则、规划、迁移台账和项目清单。 | `usable` | 子项目独立 Git、remote、文档归档及问题台账已建立；本轮按当前源码纠正主动研究与 App 生命周期描述，并区分本机和另一台电脑的核实记录。 | 需持续维护状态，避免把旧验收、历史任务和本地 remote-tracking ref 当作当前运行证据。 | 按里程碑更新本文档、`workspace.yaml` 和问题台账。 |
-| `personal-assets` | durable source of truth，保存 finance facts 和 broader personal assets。 | `stable` | `obsidian-wiki` 迁移及 `13-财富/` 目录收口完成；历史卡、V3 Thesis/evidence/episode 与收益固定结果按稳定标的目录保存。当前本机 HEAD 为 `8c83091`，已推送且工作区干净。 | 海螺水泥 `sh600585` 目录仍无 profile；日常知识完善及历史术语清理按实际使用推进。另一台电脑的旧同步问题不代表本机状态。 | 保持唯一事实源；不自动迁移、重跑研究或写回。 |
-| `personal-os` | 投资快照、投研和个人助理工作台；统一产品/API 与 durable write 入口。 | `usable` | 当前 HEAD `ae628d7`；已有 finance cache、受控写入、单资产收益、收益历史和 Agent proxy；股票/基金统一 V3，新增研究前预检、官方来源优先检索、自动补查与诊断展示。App/API 已按当前工作区构建并安装，启动健康检查通过。Go 测试/静态检查、App Build 与跨仓隔离验收通过。 | 最新修复后的真实 V3 连续复查待授权；研究证据缺口继续保留。组合级核算、更多成本口径仍是后续需求；legacy 历史读取保留。 | 按授权范围、资料权限和预算验证真实 V3 连续研究；不恢复全池自动模型研究。 |
-| `personal-agent` | 独立 Python Agent Runtime、chat/tool 服务和研究执行能力，Runtime Core 严格下层化。 | `usable` | 当前 HEAD `97fec2c`；Runtime journal、审批/恢复、记忆治理和受控 Vault API 边界已建立；统一 investment V3 支持两阶段综合、有界修复、预算、精确引用与诊断脱敏。默认测试 `927 passed, 20 deselected`，协议及跨仓隔离验收通过。 | 最新引用修复的真实模型效果与成本尚未复查；可选 RAG 集成能力本轮未重跑，不等同于默认测试失败。 | 保持所有 durable write 经过 `personal-os`，以指定标的验证引用修复和恢复体验，不自动增加预算或调用次数。 |
+| `personal-system` | 顶层 workspace / governance 仓，维护系统规则、规划、迁移台账和项目清单。 | `usable` | 子项目独立 Git、文档归档及问题台账已建立；本轮同步方法驱动研究路径、运行态保护规则和历史证据边界。 | 本轮第一批源码已提交并通过安装验收；治理材料随本次记录保存，真实建议质量仍单独跟进。 | 维护第一批实施记录和运行态保全说明，按授权安排后续交付。 |
+| `personal-assets` | durable source of truth，保存 finance facts 和 broader personal assets。 | `stable` | 迁移及财富目录收口已完成；当前报告、客观原文与来源回执独立保存，保留价值不依赖旧研究协议。只读 Git 基线为 `70ff25d`。 | 本轮未重新核验私密内容、资产完整性或另一台机器同步状态，不沿用旧 HEAD 和 profile 缺口作为当前结论。 | 保持唯一事实源，本轮不迁移、清理或写入真实资产。 |
+| `personal-os` | 投资快照、投研和个人助理工作台；统一产品/API 与 durable write 入口。 | `usable` | master 基线 `291f326`；已有 finance cache、受控写入、收益核算与历史、Agent Gateway；股票/基金共用方法驱动内核 v28、独立方法、资料/计算/预算/恢复及报告归档。旧执行退出，当前报告与客观资料索引分开。 | 方法/市场覆盖仍有限；六样本真实调用的内容审查未全部通过；本轮能力前置、统一配置与实际子进程兼容检查已通过工程及安装验收。组合核算仍为后续需求。 | 第一批已安装并核对版本；继续收敛期间、范围、反证和改变条件的语义问题，真实建议质量单独验收。 |
+| `personal-agent` | 独立 Python Agent Runtime、chat/tool 服务和受控模型综合，Runtime Core 严格下层化。 | `usable` | master 基线 `97e7165`；Runtime journal、审批/恢复及受控 Vault API 已建立；聊天走 HTTP/SSE，新投研由 OS 调用 `matrix.investment.synthesis`，消费程序事实和建议 v6 契约，绑定授权请求；新增离线 inspect 与研究依赖预检，既有定向回归 37 项通过。 | 本轮工程改进及安装验收不代表六样本内容审查已通过；RAG 等可选能力未作完整回归。 | 保全原始回复、用量与恢复依据，复用既有回执完成明确授权范围内的检查。 |
 | `personal-tools` | 长期复用工具仓；当前维护 `weixin-clip` 和 `workspace-git-delivery`。 | `active` | 当前 HEAD `db50105`，工作区干净；扩展 v0.5.0 和 Git delivery Skill 已有。历史进度记录另一台电脑已完成真实页面验收。 | 扩展 README 的真实验收日期和清单仍未补齐，与历史进度记录不一致；本轮未操作 Chrome，未重新核实本机目录授权或全局 Skill 安装。 | 经确认后补齐本机真实页面验收并统一记录；保持 Codex 全局 Skill 以符号链接指向源码。 |
 
 ## 迁移来源项目

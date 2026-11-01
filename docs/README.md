@@ -9,6 +9,7 @@
 3. [personal-os V1 迁移边界](../personal-os/docs/migration-boundary.md)：约束当前产品实现范围。
 4. [目标项目进度](project-progress.md)：各长期仓库和迁移来源的当前状态。
 5. [已知问题清单](known-issues.md)：已核实的待办问题台账（含证据与建议动作）。
+6. [运行态数据保全与恢复](runtime-data-lifecycle.md)：区分可重建投影与不可重建的任务、回复和历史，约束备份及清理。
 
 长期目标不自动扩大 V1：当前 `personal-os` 是投资快照、投研数据和个人助理工作台；broader knowledge 主要通过 Obsidian 维护。
 
@@ -20,7 +21,17 @@
 
 ## 子系统设计
 
-当前投研主线与本轮验证：
+当前投研主线（2026-11-01，方法驱动内核 v28、建议协议 v6）：
+
+- [研究能力前置与运行一致性](plans/2026-11-01-research-readiness-and-runtime-consistency-design.md)：本轮工程改进及验收范围。
+- [研究方法与缺口处理](../personal-os/docs/research-gap-resolution.md)
+- [可复用基本面估值与验证状态](../personal-os/docs/research-fundamental-rules.md)
+- [估值覆盖与真实建议验收](../personal-os/docs/plans/2026-10-31-valuation-coverage-and-advice-design.md)
+- [分析架构收尾](../personal-os/docs/plans/2026-10-31-research-architecture-closure-design.md)：记录统一入口的切换边界；其中版本和验收数值属于该阶段。
+
+工程检查、方法/市场覆盖、真实建议有用性分开记录；六样本真实内容审查尚未全部通过。
+本轮第一批已通过工程检查、分仓提交与安装验收，具体版本及范围见实施记录；未复验真实模型质量。
+以下 V3 资料仅用于历史追溯，不再定义现行路由：
 
 - [V3 稳定性验证与工作区状态收口](plans/2026-10-22-v3-stability-and-workspace-status.md)
 - [股票与基金统一 V3](../personal-os/docs/plans/2026-10-18-investment-research-v3-design.md)

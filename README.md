@@ -16,7 +16,7 @@
 ## 当前子项目
 
 - [personal-assets](personal-assets/)：长期数据与知识资产仓，独立 Git repo。
-- [personal-os](personal-os/)：投资与个人助理工作台，股票和基金统一使用主动触发的 V3 研究，独立 Git repo。
+- [personal-os](personal-os/)：投资与个人助理工作台，股票和基金使用主动触发的方法驱动研究内核，独立 Git repo。
 - [personal-agent](personal-agent/)：独立 Python Agent Runtime 和应用服务，独立 Git repo。
 - [personal-tools](personal-tools/)：当前包含 `weixin-clip` Chrome 剪藏扩展和 `workspace-git-delivery` Codex Skill，独立 Git repo。
 
@@ -28,13 +28,15 @@
 - [文档索引](docs/README.md)
 - [personal-system 最新设计](docs/personal-system-design.md)
 - [personal-system 架构图](docs/architecture-diagrams.md)
+- [运行态数据保全与恢复](docs/runtime-data-lifecycle.md)
 - [目标项目进度](docs/project-progress.md)
 - [personal-assets 契约](docs/personal-assets-contract.md)
 - [AssetStore 协议](docs/assetstore-protocol.md)
 - [Finance Fact Model V1](docs/finance-fact-model-v1.md)
 - [投研质量闸门进展](docs/research-quality-gate-progress.md)
 - [已知问题清单](docs/known-issues.md)
-- [V3 稳定性验证与工作区状态收口](docs/plans/2026-10-22-v3-stability-and-workspace-status.md)
+- [当前研究方法与缺口处理](personal-os/docs/research-gap-resolution.md)
+- [历史：V3 稳定性验证与工作区状态收口](docs/plans/2026-10-22-v3-stability-and-workspace-status.md)
 - [历史文档归档](docs/archive/README.md)
 
 V1 实现边界以 [personal-os/docs/migration-boundary.md](personal-os/docs/migration-boundary.md) 为准。

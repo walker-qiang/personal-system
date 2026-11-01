@@ -4,7 +4,8 @@
 >
 > 基线日期：2026-08-31
 >
-> 当前实现校准：2026-10-22。股票/基金研究采用 manual-first V3，正常使用的服务生命周期由 App 托管。
+> 当前实现校准：2026-11-01。股票/基金研究采用用户主动触发的方法驱动内核，正常使用的服务生命周期由 App 托管。
+> 源码基线：OS `291f326`（`research-method-driven-v28`）、Agent `97e7165`；本轮工程改进的验收另行记录，不代表六样本真实建议质量全部通过。
 >
 > 适用范围：`personal-system`、`personal-assets`、`personal-os`、`personal-agent`、`personal-tools`
 >
@@ -144,7 +145,8 @@ Obsidian 目前仍是 broader knowledge 的主要人工编辑入口。
 - Go API；
 - finance cache 和确定性计算；
 - asset、snapshot、transaction 和 allocation target 等窄结构化写入；
-- 研究数据、V3 Thesis/evidence/episode、历史研究卡、估值快照、观察池和基金池的受控 API 工作流；
+- 当前协议研究报告、独立客观资料索引、估值快照、观察池和基金池的受控 API 工作流；
+- `internal/researchengine` 的方法选择、来源核验、金融计算、缺口诊断、预算和检查点；
 - 持久化 ReviewService、已确认研究计划的执行/恢复、低成本提示和失败退避，不自动对股票/基金发起模型研究；
 - Memory/Skill operation-specific Vault API；
 - AssetStore 写入协议；
@@ -165,7 +167,8 @@ Obsidian 目前仍是 broader knowledge 的主要人工编辑入口。
 - HITL 暂停与恢复；
 - 会话、记忆、Trace 和 Guardrails；
 - Provider、Tool、MCP 和 Skill 适配；
-- 面向 App 的 HTTP/SSE 契约。
+- 面向 App 的 HTTP/SSE 契约；
+- 由 OS 授权调用的 `matrix.investment.synthesis` 单次模型综合传输。
 
 其中 Runtime Core 只依赖自己的 domain、ports 和通用 adapters，不知道用户、
 finance、research 或 `personal-os` 的业务对象。Agent Application 可以接收
@@ -230,7 +233,8 @@ flowchart TD
 
     API --> FC["Finance Core / Cache / Writes"]
     API --> REVIEW["ReviewService / reviews.sqlite"]
-    REVIEW -->|"Deep Research"| AGENT
+    REVIEW --> ENGINE["Go researchengine / 研究检查点"]
+    ENGINE -->|"受控 Python 子进程"| SYNTH["matrix.investment.synthesis"]
     REVIEW --> AS
     FC --> FDB["Finance SQLite Cache"]
     FC --> AS["AssetStore"]
@@ -255,8 +259,14 @@ flowchart TD
 ReviewService 及子进程，重新打开后恢复。开发者显式运行 `tools/dev` 时仍可使用
 launchd 后台模式，不能把该开发入口描述为 App 的默认生命周期。
 
-股票和基金统一采用 manual-first V3：低成本提示不调用模型，主动研究绑定不可变计划、
-资料权限和模型预算；恢复已确认任务不等于新建自动研究。系统同一时刻只面向一个登录
+股票和基金通过唯一入口 `/api/investment/research/core/requests` 使用方法驱动内核，
+共用执行、预算和恢复机制，金融方法各自声明。低成本提示不调用模型，主动研究绑定
+资料权限、冻结事实和预算，每次最多一次模型综合；恢复已确认任务不等于新建自动研究。
+通用聊天仍通过 Agent Gateway 的 HTTP/SSE 进入 LangGraph 与 Runtime；新投研综合
+通过受控 Python 子进程消费程序事实，不把整轮研究交给通用 Runtime。
+旧 V2/V3 创建、确认和模型执行已退出，当前 App 不维护旧研究展示协议；有保留价值的
+旧原文和模型台账继续保全，不因重构重新收费。市场/方法覆盖和真实建议有用性分别验收。
+系统同一时刻只面向一个登录
 用户。会话和 Runtime operation 使用不透明的 `owner_id` / `session_id` 做运行态
 关联；Vault 不按公共 SaaS 多租户设计。
 
@@ -319,10 +329,10 @@ Projection 必须记录来源文件、版本和必要的 source span，不能成
 
 观察池、同业组、基金池、组合复盘、模板和投资政策属于跨标的内容，继续保留在外层。`personal-os` 的全局研究列表、消息、搜索、日期视图和比较视图由 SQLite/cache 聚合，不通过复制 Vault 文件实现。
 
-迁移遵循“读新旧、只写新、禁止双写”。现有研究卡的稳定记录 ID 已与文件路径
-解耦。历史迁移曾将 8 张 schema v2 研究卡移入标的目录，后续已在
-2026-08-30 的 A 股质量观察池重建中清理；当前存量以 `personal-assets` 工作树
-为准。完整设计和迁移顺序见
+当前报告通过 `researchstore` 从已提交的 Vault 快照读取，客观原文和来源回执独立索引，
+不要求保留旧执行器或 V2/V3 展示协议。历史迁移曾将 8 张 schema v2 研究卡移入标的目录，
+后续已清理旧产物；当前有效报告与原文以已提交资产及其校验结果为准。
+历史目录设计和迁移顺序见
 [`2026-08-23-target-centric-investment-information-architecture-design.md`](archive/plans/2026-08-23-target-centric-investment-information-architecture-design.md)（已实施并归档）。
 
 ### 7.3 Operational Runtime State
@@ -338,7 +348,12 @@ Agent Runtime SQLite 保存：
 
 它是运行中 Agent operation 的权威恢复状态，但不是个人知识或 finance facts 的事实源。
 
-当前建设阶段，Runtime SQLite 中的 operation、event、approval 和 effect 视为可丢弃运行态。Runtime schema 变化允许重建 Runtime 自有表，不在代码中堆积历史运行态兼容逻辑；这不影响 `personal-assets`。
+Runtime SQLite 中的 operation、event、approval、effect、会话和检查点可能不可重建。
+OS 的任务、模型原始响应、授权/用量、原文回执和本地收益历史同样必须保全。
+它们不提交 Git，但在完成受控归档前不得按缓存清理，schema 升级不能作为重建或删除授权。
+盘点、备份、复验、隔离恢复及自定义路径覆盖规则见
+[运行态数据保全与恢复](runtime-data-lifecycle.md)。现有工具不提供定时全量备份，
+每库快照也不等于跨库一致的正式迁移快照。
 
 这类状态不能简单由 Vault 重建，因此需要事务、版本检查、effect journal 和恢复策略；operation 完成后，其中有长期价值的结果仍需通过 Writeback 写回 Vault。
 
@@ -355,7 +370,9 @@ Ephemeral Debug Trace 默认只在当前运行期间通过 App、SSE 或开发�
 
 ### 7.4 Ephemeral State
 
-日志、临时上传、模型缓存、构建产物、进程 PID 和前端临时状态不进入任何 Git 仓库。
+普通诊断日志、临时上传、可重建模型缓存、构建产物、进程 PID 和前端临时状态不进入
+任何 Git 仓库。持久化审计 Trace、模型原始回复与恢复依据不能因位于相同目录而归为
+临时产物；锁文件须按其进程与锁协议处理。
 
 ## 8. 内容与语义模型
 
@@ -660,9 +677,9 @@ Spaces
 | AgentMode / Preset | 基础策略已实现 | 已有 `read_only`、受审批保护的 `writeback` 和基础 preset；Runtime 只执行应用层解析后的策略 |
 | Agent durable write | 受控开放 | 当前仅开放 `finance.snapshot.create` 的 plan → approval → execute 链路；不等于开放任意 Vault 写入 |
 | Memory / Skill durable write | 已收口 | Agent 请求经 `personal-os /api/vault/*` 和 AssetStore commit/push，不直接写 Vault |
-| Investment ReviewService | 已实现 | 主动触发的股票/基金 V3 计划、SQLite 持久化任务、串行执行、恢复和受控写回；到期扫描只产生低成本提示 |
+| Investment ReviewService | 已实现 | 股票/基金共用方法驱动研究入口、SQLite 持久化任务、串行执行、恢复和受控归档；每次最多一次综合，到期扫描只产生低成本提示；真实建议质量单独验收 |
 | Generic Semantic Projection | 未形成系统边界 | Agent 内有 RAG/Graph 能力，但不是 canonical projection |
-| New / Changed engine | 投资场景已实现 | 研究卡相邻版本差异生成消息投影；通用 Changes engine 尚未实现 |
+| New / Changed engine | 投资场景有消息/提示投影 | 当前报告和状态服务于研究工作台；旧研究卡差异机制不等于现行通用 Changes engine，通用能力尚未实现 |
 | Generic Decision Service | 未实现 | 有投研和 Decision Skill 资产，但无通用服务 |
 | Generic Writeback Service | 部分实现 | finance、investment、memory、skill 已有 operation-specific 写入；任意路径写回仍未开放 |
 | Cloud node / mobile | 延后 | 不属于当前 V1 |
