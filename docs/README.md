@@ -21,9 +21,15 @@
 
 ## 子系统设计
 
-当前投研主线（2026-11-01，方法驱动内核 v28、建议协议 v6）：
+当前投研主线（2026-11-02，v31已本机交付；OS/App/API clean `c904f93`，股票方法18、建议协议v6、追加校验v6；四个OS提交未推送，九项隔离native UI smoke通过）：
 
 - [研究能力前置与运行一致性](plans/2026-11-01-research-readiness-and-runtime-consistency-design.md)：本轮工程改进及验收范围。
+- [研究语义一致性与六样本问题基线](plans/2026-11-01-research-semantic-consistency-design.md)：第二批源码与零模型工程验收阶段记录；六样本内容质量仍待真实验证。
+- [归档原文当期现金金额](plans/2026-11-02-archived-current-cashflow-design.md)：第三批复用归档 PDF 完成工程验收，美的/海螺取得同源金额，其他缺口保留；无新模型或外部取数。
+- [公共财报证据与季度现金流](plans/2026-11-02-common-financial-evidence-design.md)：第四批验收阶段记录；原文192、Native67、Advice132/含历史140、基本面119、架构16及六归档回放通过，保留当时未交付语境。
+- [真实来源与隔离链路验证](plans/2026-11-02-financial-evidence-live-validation-design.md)：上一轮v31两样本公开来源、实际 Go 接入、隔离核心10例、API/Swift与保护核对记录；文末方案属于该阶段，未运行App E2E。
+- [准备失败结构化诊断](plans/2026-11-02-research-failure-diagnostics-design.md)：实现及首次8组定向/16组架构、Swift12兼容、Go/Xcode工程验收阶段记录。
+- [v31本机交付与隔离界面验收](plans/2026-11-02-v31-local-delivery-design.md)：四个OS提交与最终安装、九项实际UI、Swift14兼容及Agent依赖/保护边界。8组回归对应第三提交后的运行，不宣称第四提交后再跑全量8组。
 - [研究方法与缺口处理](../personal-os/docs/research-gap-resolution.md)
 - [可复用基本面估值与验证状态](../personal-os/docs/research-fundamental-rules.md)
 - [估值覆盖与真实建议验收](../personal-os/docs/plans/2026-10-31-valuation-coverage-and-advice-design.md)

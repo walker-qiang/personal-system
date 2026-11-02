@@ -23,6 +23,10 @@
 更多状态见 [workspace.yaml](workspace.yaml)。
 建设进度见 [目标项目进度](docs/project-progress.md)。
 
+本机已安装v31，OS版本`c904f93`，App/API构建身份一致，九项隔离native UI smoke通过；
+已分四个本地提交，未推送。真实建议质量仍按原六样本1/3/2分别跟进；Agent两项既有
+提示改动保留、未纳入提交，完整增强提示验收依赖该工作区状态。
+
 ## 设计文档
 
 - [文档索引](docs/README.md)
@@ -36,6 +40,11 @@
 - [投研质量闸门进展](docs/research-quality-gate-progress.md)
 - [已知问题清单](docs/known-issues.md)
 - [当前研究方法与缺口处理](personal-os/docs/research-gap-resolution.md)
+- [归档原文当期现金金额](docs/plans/2026-11-02-archived-current-cashflow-design.md)：第三批 v30 源码与零模型验收完成，未提交部署；真实样本输入结果与保留缺口分别记录。
+- [公共财报证据与季度现金流](docs/plans/2026-11-02-common-financial-evidence-design.md)：第四批 v31 公共能力及统一零模型验收完成，未提交部署；该阶段的范围与结果保留。
+- [真实来源与隔离链路验证](docs/plans/2026-11-02-financial-evidence-live-validation-design.md)：上一轮两样本真实公开来源、Go 接入、隔离核心10例、API/Swift及保护核对记录。
+- [准备失败结构化诊断](docs/plans/2026-11-02-research-failure-diagnostics-design.md)：该阶段typed快照、可选API字段与共用组件的实现及工程验收记录。
+- [v31本机交付与隔离界面验收](docs/plans/2026-11-02-v31-local-delivery-design.md)：四个OS提交、最终安装、九项实际UI、依赖限制与保护/回退记录；未推送，不代表真实模型研究通过。
 - [历史：V3 稳定性验证与工作区状态收口](docs/plans/2026-10-22-v3-stability-and-workspace-status.md)
 - [历史文档归档](docs/archive/README.md)
 

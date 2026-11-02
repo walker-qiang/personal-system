@@ -15,7 +15,7 @@ projects:
     completion: usable
     long_term: true
     role: workspace governance repo for docs, rules, progress, migration records, and project registry
-    next: 维护分机器的项目进度、问题台账和验证证据；remote 已配置
+    next: v31四个OS提交与本机安装、9项实际隔离UI已完成，治理记录随本次提交保存，均未推送；继续独立验证真实建议质量
   - name: personal-assets
     path: personal-assets
     git: independent
@@ -33,7 +33,7 @@ projects:
     long_term: true
     role: finance and investment operating app and product/API entrypoint for the independent Agent
     scope: finance snapshots, manual-first method-driven stock/fund research, watchlists, fund pool, cache/status checks, Agent HTTP/SSE proxy
-    next: 第一批已提交并安装验收；继续推进期间、范围、反证与改变条件的语义一致性，真实建议质量单独验收
+    next: clean c904f93已本机安装v31并含KI-24修复，9项实际隔离UI与Swift14兼容通过，未推送；不宣称真实任务库未迁移，真实建议质量与全应用回归另验
   - name: personal-agent
     path: personal-agent
     git: independent
@@ -42,7 +42,7 @@ projects:
     long_term: true
     role: independent Python Agent Runtime and chat/tool service; HTTP/SSE for chat and OS-authorized subprocess transport for research synthesis
     scope: model/tool loop, Runtime operations, approvals, sessions, traces, Agent application workflows, and bounded research synthesis
-    next: 保持受控综合的请求绑定和运行态保全；工程改进不替代真实建议质量验收，所有 durable write 继续经过 personal-os
+    next: HEAD 71dc52c六包协议准备兼容，两项既有prompt与文档dirty保留未提交；完整增强提示验收依赖该工作区状态，后续明确交付范围，所有durable write继续经过personal-os
   - name: personal-tools
     path: personal-tools
     git: independent
