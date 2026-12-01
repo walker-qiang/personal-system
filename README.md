@@ -37,7 +37,6 @@
 - [personal-assets 契约](docs/personal-assets-contract.md)
 - [AssetStore 协议](docs/assetstore-protocol.md)
 - [Finance Fact Model V1](docs/finance-fact-model-v1.md)
-- [投研质量闸门进展](docs/research-quality-gate-progress.md)
 - [已知问题清单](docs/known-issues.md)
 - [当前研究方法与缺口处理](personal-os/docs/research-gap-resolution.md)
 - [归档原文当期现金金额](docs/plans/2026-11-02-archived-current-cashflow-design.md)：第三批 v30 源码与零模型验收完成，未提交部署；真实样本输入结果与保留缺口分别记录。
