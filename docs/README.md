@@ -30,6 +30,7 @@
 - [真实来源与隔离链路验证](plans/2026-11-02-financial-evidence-live-validation-design.md)：上一轮v31两样本公开来源、实际 Go 接入、隔离核心10例、API/Swift与保护核对记录；文末方案属于该阶段，未运行App E2E。
 - [准备失败结构化诊断](plans/2026-11-02-research-failure-diagnostics-design.md)：实现及首次8组定向/16组架构、Swift12兼容、Go/Xcode工程验收阶段记录。
 - [v31本机交付与隔离界面验收](plans/2026-11-02-v31-local-delivery-design.md)：四个OS提交与最终安装、九项实际UI、Swift14兼容及Agent依赖/保护边界。8组回归对应第三提交后的运行，不宣称第四提交后再跑全量8组。
+- [正常冷启动与启动状态修复](plans/2026-11-02-normal-cold-start-design.md)：OS 提交 036b4a0 修复安装后首页长时间转圈；正常模式八场景启动集成与 12 项夹具检查通过，Release 构建/签名/安装校验通过；未做完整 UI E2E，未完成首页目视验收。
 - [研究方法与缺口处理](../personal-os/docs/research-gap-resolution.md)
 - [可复用基本面估值与验证状态](../personal-os/docs/research-fundamental-rules.md)
 - [估值覆盖与真实建议验收](../personal-os/docs/plans/2026-10-31-valuation-coverage-and-advice-design.md)

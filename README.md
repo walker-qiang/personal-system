@@ -44,6 +44,7 @@
 - [真实来源与隔离链路验证](docs/plans/2026-11-02-financial-evidence-live-validation-design.md)：上一轮两样本真实公开来源、Go 接入、隔离核心10例、API/Swift及保护核对记录。
 - [准备失败结构化诊断](docs/plans/2026-11-02-research-failure-diagnostics-design.md)：该阶段typed快照、可选API字段与共用组件的实现及工程验收记录。
 - [v31本机交付与隔离界面验收](docs/plans/2026-11-02-v31-local-delivery-design.md)：四个OS提交、最终安装、九项实际UI、依赖限制与保护/回退记录；未推送，不代表真实模型研究通过。
+- [正常冷启动与启动状态修复](docs/plans/2026-11-02-normal-cold-start-design.md)：OS 提交 036b4a0 修复安装后首页长时间转圈；正常模式八场景启动集成与 12 项夹具检查通过，Release 构建/签名/安装校验通过；未做完整 UI E2E，未完成首页目视验收。
 - [历史：V3 稳定性验证与工作区状态收口](docs/plans/2026-10-22-v3-stability-and-workspace-status.md)
 - [历史文档归档](docs/archive/README.md)
 
