@@ -4,7 +4,7 @@
 >
 > 基线日期：2026-08-31
 >
-> 运行拓扑校准：2026-11-01，正常服务由 App 托管；投研采用用户主动触发的方法驱动内核（源码基线 v28）。
+> 运行拓扑校准：2026-12-01，正常服务由 App 托管；投研采用用户主动触发的方法驱动内核（源码基线 v40，OS `7bdebdb`、Agent `9262438`）。
 >
 > 范围：`personal-system`、`personal-assets`、`personal-os`、`personal-agent`、`personal-tools`
 

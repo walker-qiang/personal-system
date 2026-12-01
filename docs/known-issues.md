@@ -2,9 +2,9 @@
 
 > 状态：当前工作区**已核实**的待办问题台账
 >
-> 最近更新：2026-11-02（本机 `/Users/qiang.lilq/personal-system`）；KI-24已随clean `c904f93`提交并本机安装，九项隔离native UI smoke通过；未推送，真实建议质量仍未全部通过。
+> 最近更新：2026-12-01（本机 `/Users/qiang.lilq/personal-system`）；源码基线 OS `7bdebdb`、Agent `9262438`，引擎 v40、方法 18、建议 v6、校验 v9。KI-24 的 v31 本机安装记录见历史台账；真实建议质量仍未全部通过。
 >
-> 实施基线为 OS `291f326`、Agent `97e7165`；当前交付为 OS `7d8c288`（v28）、Agent `71dc52c`，工程检查与安装验收已完成。
+> 2026-11-02 及更早的基线（OS `291f326`/`c904f93`、Agent `97e7165`/`71dc52c`）属于当时阶段语境，未重新核实的不自动视为现行结论。
 > KI-01～KI-19 与文末 [2026-10-22 验证记录](plans/2026-10-22-v3-stability-and-workspace-status.md)
 > 保留原阶段证据和状态；其中“当前”“本轮”属于当时语境，未重新核实的不自动视为现行结论。
 > 最新问题和更新依据见下方 2026-11-01 台账；历史路由、提交和验收数量不要求继续保留为产品兼容协议。
@@ -47,7 +47,7 @@
 | --- | --- | --- | --- | --- | --- |
 | KI-20 | 当前架构文档将不可重建运行态概括为可丢弃，且仍以旧 V3 路由为主线 | 全局设计原 §7.3、运行图两个 var 分组、Agent 架构原 Runtime 条款与 OS/Agent 当前 AGENTS 保护规则冲突；当前源码使用方法驱动 v28、建议 v6 | 可能误导清理、恢复及开发入口选择 | 已同步规范、README、运行图和状态入口，新增 [运行态保全说明](runtime-data-lifecycle.md)；11 份文档链接/锚点、workspace YAML 解析、两张图本地渲染及预览核对通过。仅修正文档，不执行数据清理，也不代表 KI-21/22 已通过 | `fixed` |
 | KI-21 | 能力前置、部署路径与实际研究子进程兼容检查缺口 | 初始 master 中 App 直接提交，研究解释器与启动配置不一致；缺少前置契约/依赖检查 | 不支持范围发现较晚，环境不一致时诊断不足 | 已实现同源能力前置、统一 root/Python、只读 inspect、构建信息与实际 CLI 诊断；Go test/vet、16 组隔离架构、65 项建议协议、Agent 37 项定向回归及 Xcode Release 通过，见[实施记录](plans/2026-11-01-research-readiness-and-runtime-consistency-design.md)。OS `7d8c288`、Agent `71dc52c` 已提交，安装包版本/签名及轻量 UI/读接口验收通过；未推送，不代表 KI-22 通过 | `fixed` |
-| KI-22 | 六样本真实建议的内容审查尚未全部通过 | [v28 验证边界](../personal-os/docs/research-gap-resolution.md#消费归档与验证)、[原内容审查](../personal-os/docs/plans/2026-10-31-valuation-coverage-and-advice-design.md)、[冻结问题基线](plans/2026-11-01-research-semantic-consistency-design.md)、[第三批金额输入设计](plans/2026-11-02-archived-current-cashflow-design.md)及[第四批公共能力验收](plans/2026-11-02-common-financial-evidence-design.md#实施与统一验收补记2026-11-02) | 技术成功、零模型回放及工程改进不能证明真实建议有用性全部达标 | 第四批 v31 通用reader、季度来源和非阻塞诊断完成统一零模型验收（原文192、Native67、Advice132/历史140、基本面119、架构16）；五个既有原文金额及受检估值保持，格力/五粮液缺币种、东航现金仍null。第四批零公开取数/模型/真实资产写入，未提交部署；本轮已补[两样本真实来源及隔离验证](plans/2026-11-02-financial-evidence-live-validation-design.md)，仍未调用模型或重发建议，内容审查保持一份通过、三份附条件、两份不通过 | `open` |
+| KI-22 | 六样本真实建议的内容审查尚未全部通过 | [v28 验证边界](../personal-os/docs/research-gap-resolution.md#消费归档与验证)、[原内容审查](../personal-os/docs/plans/2026-10-31-valuation-coverage-and-advice-design.md)、[冻结问题基线](plans/2026-11-01-research-semantic-consistency-design.md)、[第三批金额输入设计](plans/2026-11-02-archived-current-cashflow-design.md)及[第四批公共能力验收](plans/2026-11-02-common-financial-evidence-design.md#实施与统一验收补记2026-11-02) | 技术成功、零模型回放及工程改进不能证明真实建议有用性全部达标 | 第四批 v31 通用reader、季度来源和非阻塞诊断完成统一零模型验收（原文192、Native67、Advice132/历史140、基本面119、架构16）；五个既有原文金额及受检估值保持，格力/五粮液缺币种、东航现金仍null。第四批零公开取数/模型/真实资产写入，未提交部署；本轮已补[两样本真实来源及隔离验证](plans/2026-11-02-financial-evidence-live-validation-design.md)，仍未调用模型或重发建议，内容审查保持一份通过、三份附条件、两份不通过。2026-11-30～12-01 的 A 股/港股统一研究、指数 ETF、基金季报复盘与个人判断回溯属新链路，未纳入本六样本验收范围，其建议质量另行核验 | `open` |
 | KI-23 | App 启动、刷新和自动重试隐式执行真实模型探针 | 原 `checkModelConnectivity` 在就绪检查后请求 `healthz?probe=true`，服务端调用真实模型；交付审阅发现 | 打开 App 或查看消息可能产生未预期模型用量 | 自动路径改为只读就绪检查；仅显式“测试模型连接”允许真实探针，UI 标注用量。交付版启动日志的模型探针与聊天/研究 POST 均为零，见[交付记录](plans/2026-11-01-research-readiness-and-runtime-consistency-design.md#提交安装与实际运行验收2026-11-01) | `fixed` |
 | KI-24 | 准备阶段失败的结构化诊断未进入用户视图 | 实施前形态见[前轮记录](plans/2026-11-02-financial-evidence-live-validation-design.md)，实现及首次工程验收见[实施记录](plans/2026-11-02-research-failure-diagnostics-design.md)，最终版本与实际UI见[本机交付](plans/2026-11-02-v31-local-delivery-design.md) | 用户需区分缺金额、口径冲突与能力不适用；资料限制不代表经营恶化 | typed快照、可选API与共用组件已随四个OS提交安装至clean `c904f93`，旧任务不回填、不解析LastError、不重放模型；9项实际隔离UI及最终Swift14兼容通过，列表长JSON在验收中发现后修复重装复验。未推送；不等同全应用E2E/真实dispatch失败，真实stack短暂启动边界见交付记录 | `fixed` |
 

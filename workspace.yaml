@@ -15,7 +15,7 @@ projects:
     completion: usable
     long_term: true
     role: workspace governance repo for docs, rules, progress, migration records, and project registry
-    next: v31四个OS提交与本机安装、9项实际隔离UI已完成，治理记录随本次提交保存，均未推送；继续独立验证真实建议质量
+    next: 已记录 2026-12-01 源码基线（OS 7bdebdb、Agent 9262438）与研究链路扩展；顶层仓 ahead 3 未推送；继续独立验证真实建议质量
   - name: personal-assets
     path: personal-assets
     git: independent
@@ -24,7 +24,7 @@ projects:
     long_term: true
     role: durable source of truth for finance facts and broader personal assets
     primary_entry: Obsidian for broader knowledge; personal-os API for controlled finance, investment, memory, and skill writes
-    next: keep personal-assets as the only active asset directory; continue day-to-day knowledge refinement and historical doc cleanup
+    next: HEAD c64c5e3，本地 ahead 116；2026-11 剪藏文章与外观偏好已分两笔提交，未推送；保持唯一事实源，继续日常知识整理
   - name: personal-os
     path: personal-os
     git: independent
@@ -32,8 +32,8 @@ projects:
     completion: usable
     long_term: true
     role: finance and investment operating app and product/API entrypoint for the independent Agent
-    scope: finance snapshots, manual-first method-driven stock/fund research, watchlists, fund pool, cache/status checks, Agent HTTP/SSE proxy
-    next: clean c904f93已本机安装v31并含KI-24修复，9项实际隔离UI与Swift14兼容通过，未推送；不宣称真实任务库未迁移，真实建议质量与全应用回归另验
+    scope: finance snapshots, manual-first method-driven stock/fund research, watchlists, fund pool, cache/status checks, Agent HTTP/SSE proxy; A-share/HK unified research, index ETF, fund quarterly review, judgment retrospective
+    next: HEAD 7bdebdb，引擎 v40、方法 18、建议 v6、校验 v9，本地 tracking 与 origin/master 一致；新链路真实建议质量与本机安装包版本另行核验，不做全应用 E2E 承诺
   - name: personal-agent
     path: personal-agent
     git: independent
@@ -41,8 +41,8 @@ projects:
     completion: usable
     long_term: true
     role: independent Python Agent Runtime and chat/tool service; HTTP/SSE for chat and OS-authorized subprocess transport for research synthesis
-    scope: model/tool loop, Runtime operations, approvals, sessions, traces, Agent application workflows, and bounded research synthesis
-    next: HEAD 71dc52c六包协议准备兼容，两项既有prompt与文档dirty保留未提交；完整增强提示验收依赖该工作区状态，后续明确交付范围，所有durable write继续经过personal-os
+    scope: model/tool loop, Runtime operations, approvals, sessions, traces, Agent application workflows, MCP server connection management, and bounded research synthesis
+    next: HEAD 9262438，工作区干净；港股口径、发行人披露绑定、ETF 分栏与结构化行动选择已接入；RAG 可选能力未完整回归，真实建议质量待验收，所有 durable write 继续经过 personal-os
   - name: personal-tools
     path: personal-tools
     git: independent

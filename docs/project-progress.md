@@ -2,8 +2,8 @@
 
 本文档记录 personal-system 工作区（双机路径不同：`/Users/liqiang/code/personal-system` 与 `/Users/qiang.lilq/personal-system`）下长期目标项目的建设进度。
 
-> 最近核实：2026-11-02（本机 `/Users/qiang.lilq/personal-system`）；v31已提交并本机安装，OS/App/API clean `c904f93`，九项隔离native UI smoke通过，未推送。
-> 实施基线：OS master `291f326`、Agent master `97e7165`；当前本机交付：OS `c904f93`（内核v31、股票方法18、建议/校验v6），Agent `71dc52c`及两项既有dirty保持，未纳入本轮提交。
+> 最近核实：2026-12-01（本机 `/Users/qiang.lilq/personal-system`）。源码基线：OS `7bdebdb`、Agent `9262438`，两仓本地 tracking 与 `origin/master` 一致（另一台机器同步状态未核实）；引擎 `research-method-driven-v40`、方法 `equity.company` v18、建议协议 `investment-advice-v6`、追加校验 `advice-validation-v9`。本机安装包版本未在本轮重新核对，代码基线不代表安装包已更新。
+> 上一轮 v31 交付（OS `c904f93`、九项隔离 native UI smoke）记录见下方历史段落；11-30～12-01 的港股统一研究、指数 ETF、基金季报复盘等新链路已落地源码，其真实建议质量未单独验收，六样本 1/3/2 结论不自动外推。
 > 第一批核实范围：当前源码、Git 元数据、Go 测试/vet、16 组隔离架构验收、65 项建议协议回归、Agent 37 项定向测试与 Xcode Release 构建；已分仓提交并安装 App，完成零模型轻量 UI/读接口验收；未推送远端，未调用真实模型。第二批结果另列于下方。
 > [2026-10-22 验证记录](plans/2026-10-22-v3-stability-and-workspace-status.md)仅描述当时机器、版本及测试，不证明当前 master 或安装包状态。
 > 本机状态不代表另一台电脑已同步，也不以本地 remote-tracking ref 证明远端已更新。
@@ -71,6 +71,18 @@ Go1.19.13全量test/vet/API构建及Xcode Debug build通过；未执行App E2E�
 两仓未推送。Agent HEAD六包协议准备兼容，但完整增强提示验收仍依赖保留的dirty
 Agent；未交付该提示变更，六样本内容1/3/2保持。
 
+### 2026-11-24～12-01 研究链路扩展（源码落地，质量未单独验收）
+
+v31 基线之后，OS 与 Agent 连续提交扩展了投研链路，当前 OS `7bdebdb`、Agent `9262438`，两仓工作区干净、本地 tracking 与 `origin/master` 一致：
+
+- A 股与港股统一研究：港股柜台身份、港元列报财务原文与发行人披露分项接入同一研究链路；
+- 沪深/深市指数 ETF：跟踪身份与编制方核验，ETF 产品判断与建仓时机分开评估，共用交易复评；
+- 股票行动证据组合：程序候选选择、分栏行动建议、事实/理由/复评引用分开核验，相反理由拦截与单题定向重答；
+- 基金季报复评：复评结果保存并与研究关联，Today 提醒复评已归档季报的基金判断；
+- 个人判断保存并回溯归档依据；新增 `/api/today/briefings`、`/api/today/judgment-reminders` 及来源端点。
+
+本批为源码与工程链路扩展：未在本轮调用真实模型做完整建议质量验收，未重新核对本机安装包，未做全应用 E2E；KI-22 六样本内容审查状态不自动覆盖港股、ETF 与基金季报复盘新链路。
+
 ## 状态口径
 
 - `planned`：已确定方向，但目标目录或仓库尚未就位。
@@ -83,10 +95,10 @@ Agent；未交付该提示变更，六样本内容1/3/2保持。
 
 | 项目 | 目标定位 | 当前状态 | 已完成 | 未完成 | 下一步 |
 | --- | --- | --- | --- | --- | --- |
-| `personal-system` | 顶层 workspace / governance 仓，维护系统规则、规划、迁移台账和项目清单。 | `usable` | 已记录v31四提交、安装、九项实际隔离UI、依赖与保护，治理材料随本次独立提交保存。 | 未推送远端；真实建议质量仍单独验收。 | 维护交付记录，按明确范围独立验证真实建议质量。 |
-| `personal-assets` | durable source of truth，保存 finance facts 和 broader personal assets。 | `stable` | 迁移及财富目录收口已完成；当前报告、客观原文与来源回执独立保存，保留价值不依赖旧研究协议。只读 Git 基线为 `70ff25d`。 | 本轮未重新核验私密内容、资产完整性或另一台机器同步状态，不沿用旧 HEAD 和 profile 缺口作为当前结论。 | 保持唯一事实源，本轮不迁移、清理或写入真实资产。 |
-| `personal-os` | 投资快照、投研和个人助理工作台；统一产品/API 与 durable write 入口。 | `usable` | 四个本地提交完成，最终Release `c904f93`已安装，App/API身份一致、签名通过；九项实际隔离UI和Swift14兼容通过，已含KI-24修复。 | 未推送，真实建议内容仍1/3/2；未做真实模型研究或全应用E2E，真实任务库迁移状态不作未触碰承诺。 | 独立验证真实建议质量，维持原模型/计费与运行态保护边界。 |
-| `personal-agent` | 独立 Python Agent Runtime、chat/tool 服务和受控模型综合，Runtime Core 严格下层化。 | `usable` | 当前HEAD `71dc52c`，独立HEAD快照inspect及六个v31事实包准备兼容通过，既有授权和费用边界保持。 | 两项既有prompt/文档dirty原样保留未提交；完整增强提示验收依赖该状态，未随OS交付；RAG等可选能力未完整回归。 | 保全原始回复与用量，后续明确Agent交付范围及真实建议质量验收。 |
+| `personal-system` | 顶层 workspace / governance 仓，维护系统规则、规划、迁移台账和项目清单。 | `usable` | 已记录 2026-12-01 源码基线（OS `7bdebdb`、Agent `9262438`）与 11-24～12-01 研究链路扩展；v31 交付与九项隔离 UI 记录保留在历史段落。 | 顶层仓本地 ahead 3 未推送；真实建议质量仍单独验收。 | 维护交付记录，按明确范围独立验证真实建议质量。 |
+| `personal-assets` | durable source of truth，保存 finance facts 和 broader personal assets。 | `stable` | 迁移及财富目录收口已完成；当前报告、客观原文与来源回执独立保存，保留价值不依赖旧研究协议。当前 HEAD `c64c5e3`，本地 ahead 116；2026-11 四篇剪藏文章配图与外观偏好已分两笔提交。 | 未重新核验私密内容、资产完整性或另一台机器同步状态；本地提交尚未推送。 | 保持唯一事实源，继续日常知识整理。 |
+| `personal-os` | 投资快照、投研和个人助理工作台；统一产品/API 与 durable write 入口。 | `usable` | HEAD `7bdebdb`，引擎 v40、方法 18、建议 v6、校验 v9；A 股/港股统一研究、指数 ETF、基金季报复盘与个人判断回溯已落地源码；本地 tracking 与 `origin/master` 一致。 | 新链路真实建议内容未单独验收，六样本 1/3/2 不外推；本机安装包版本未重核，未做全应用 E2E，真实任务库迁移状态不作未触碰承诺。 | 独立验证真实建议质量，维持原模型/计费与运行态保护边界。 |
+| `personal-agent` | 独立 Python Agent Runtime、chat/tool 服务和受控模型综合，Runtime Core 严格下层化。 | `usable` | HEAD `9262438`，工作区干净；港股柜台口径、发行人披露绑定、ETF 分栏判断与结构化行动选择已接入；既有授权和费用边界保持。 | RAG 等可选能力未完整回归；新链路真实建议质量待验收。 | 保全原始回复与用量，后续明确 Agent 交付范围及真实建议质量验收。 |
 | `personal-tools` | 长期复用工具仓；当前维护 `weixin-clip` 和 `workspace-git-delivery`。 | `active` | 当前 HEAD `db50105`，工作区干净；扩展 v0.5.0 和 Git delivery Skill 已有。历史进度记录另一台电脑已完成真实页面验收。 | 扩展 README 的真实验收日期和清单仍未补齐，与历史进度记录不一致；本轮未操作 Chrome，未重新核实本机目录授权或全局 Skill 安装。 | 经确认后补齐本机真实页面验收并统一记录；保持 Codex 全局 Skill 以符号链接指向源码。 |
 
 ## 迁移来源项目

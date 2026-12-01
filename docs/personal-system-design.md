@@ -4,8 +4,8 @@
 >
 > 基线日期：2026-08-31
 >
-> 当前实现校准：2026-11-01。股票/基金研究采用用户主动触发的方法驱动内核，正常使用的服务生命周期由 App 托管。
-> 源码基线：OS `291f326`（`research-method-driven-v28`）、Agent `97e7165`；本轮工程改进的验收另行记录，不代表六样本真实建议质量全部通过。
+> 当前实现校准：2026-12-01。股票/基金研究采用用户主动触发的方法驱动内核，正常使用的服务生命周期由 App 托管。
+> 源码基线：OS `7bdebdb`（`research-method-driven-v40`，方法 `equity.company` v18）、Agent `9262438`；建议协议 `investment-advice-v6`，追加校验 `advice-validation-v9`。工程检查与零模型回放不代表真实建议质量全部通过；港股、ETF、基金季报复盘等新链路的真实建议质量另行验收。
 >
 > 适用范围：`personal-system`、`personal-assets`、`personal-os`、`personal-agent`、`personal-tools`
 >
@@ -151,7 +151,6 @@ Obsidian 目前仍是 broader knowledge 的主要人工编辑入口。
 - Memory/Skill operation-specific Vault API；
 - AssetStore 写入协议；
 - Agent Gateway，以及面向 Agent 的受控 Tool Provider；
-- 当前用户的 MCP 配置与外部能力编排；
 - doctor、smoke 和本地运行管理；
 
 `personal-os` 不导入 Agent Runtime Core，也不读取 Agent Runtime SQLite。
@@ -671,13 +670,13 @@ Spaces
 | Finance cache/API | 已可用 | SQLite 可重建，Go API 提供读写和状态 |
 | macOS App | 已可用 | 当前主入口，聚焦投资和个人助理 |
 | Web UI | 历史实现已移出当前应用树 | 仅保留 legacy API 兼容与 Git 历史，不是可运行产品入口 |
-| Independent Agent service | 已可用 | HTTP/SSE 接入 `personal-os` |
+| Independent Agent service | 已可用 | HTTP/SSE 接入 `personal-os`；MCP server 连接的配置与动态连接管理在 Agent 侧，OS 不持有 MCP 编排 |
 | Independent Runtime | 已实现、已完成真实观察和顶层 legacy 清理 | 顶层执行固定 Runtime；旧消息/分支读取兼容保留 |
 | Ephemeral Debug Trace | 基础能力已实现 | 调试期间临时展示，不进入长期持久化；macOS App 已支持显式开关 |
 | AgentMode / Preset | 基础策略已实现 | 已有 `read_only`、受审批保护的 `writeback` 和基础 preset；Runtime 只执行应用层解析后的策略 |
 | Agent durable write | 受控开放 | 当前仅开放 `finance.snapshot.create` 的 plan → approval → execute 链路；不等于开放任意 Vault 写入 |
 | Memory / Skill durable write | 已收口 | Agent 请求经 `personal-os /api/vault/*` 和 AssetStore commit/push，不直接写 Vault |
-| Investment ReviewService | 已实现 | 股票/基金共用方法驱动研究入口、SQLite 持久化任务、串行执行、恢复和受控归档；每次最多一次综合，到期扫描只产生低成本提示；真实建议质量单独验收 |
+| Investment ReviewService | 已实现 | 股票/基金共用方法驱动研究入口、SQLite 持久化任务、串行执行、恢复和受控归档；每次最多一次综合，到期扫描只产生低成本提示。当前覆盖 A 股与港股统一研究、沪深/深市指数 ETF（产品与建仓时机分开评估）、基金季报复评与复评提醒、个人判断回溯归档；上述新链路的真实建议质量单独验收，不沿用六样本结论外推 |
 | Generic Semantic Projection | 未形成系统边界 | Agent 内有 RAG/Graph 能力，但不是 canonical projection |
 | New / Changed engine | 投资场景有消息/提示投影 | 当前报告和状态服务于研究工作台；旧研究卡差异机制不等于现行通用 Changes engine，通用能力尚未实现 |
 | Generic Decision Service | 未实现 | 有投研和 Decision Skill 资产，但无通用服务 |
