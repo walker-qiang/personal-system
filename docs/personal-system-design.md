@@ -4,8 +4,8 @@
 >
 > 基线日期：2026-08-31
 >
-> 当前实现校准：2026-12-01。股票/基金研究采用用户主动触发的方法驱动内核，正常使用的服务生命周期由 App 托管。
-> 源码基线：OS `7bdebdb`（`research-method-driven-v40`，方法 `equity.company` v18）、Agent `9262438`；建议协议 `investment-advice-v6`，追加校验 `advice-validation-v9`。工程检查与零模型回放不代表真实建议质量全部通过；港股、ETF、基金季报复盘等新链路的真实建议质量另行验收。
+> 当前实现校准：2026-12-11。股票/基金研究采用用户主动触发的方法驱动内核，正常使用的服务生命周期由 App 托管。
+> 源码基线：OS `6453d60`（`research-method-driven-v40`，方法 `equity.company` v18；为 `7bdebdb` 加 2 个 docs 提交）、Agent `90c62fd`（为 `9262438` 加 1 个 docs 提交）；建议协议 `investment-advice-v6`，追加校验 `advice-validation-v9`。五仓 HEAD 与 `origin/master` 一致。本机安装包 App 0.1.0(1) 源码 `0fc40ee`、`source_modified=false`，落后 OS HEAD 3 个提交。工程检查与零模型回放不代表真实建议质量全部通过；港股、ETF、基金季报复盘等新链路的真实建议质量另行验收。
 >
 > 适用范围：`personal-system`、`personal-assets`、`personal-os`、`personal-agent`、`personal-tools`
 >

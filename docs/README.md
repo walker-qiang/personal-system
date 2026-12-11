@@ -21,7 +21,9 @@
 
 ## 子系统设计
 
-当前投研主线（2026-11-02，v31已本机交付；OS/App/API clean `c904f93`，股票方法18、建议协议v6、追加校验v6；四个OS提交未推送，九项隔离native UI smoke通过）：
+当前源码基线（2026-12-11 核实）：OS `6453d60`、Agent `90c62fd`，两仓与 `origin/master` 一致；引擎 v40、方法 18、建议 v6、校验 v9。本机安装包源码 `0fc40ee`，落后 OS HEAD 3 个提交。
+
+v31 阶段投研主线（2026-11-02 记录；OS/App/API clean `c904f93`，股票方法18、建议协议v6、追加校验v6；九项隔离native UI smoke通过；相关提交现已全部推送）：
 
 - [研究能力前置与运行一致性](plans/2026-11-01-research-readiness-and-runtime-consistency-design.md)：本轮工程改进及验收范围。
 - [研究语义一致性与六样本问题基线](plans/2026-11-01-research-semantic-consistency-design.md)：第二批源码与零模型工程验收阶段记录；六样本内容质量仍待真实验证。

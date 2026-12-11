@@ -6,7 +6,7 @@
 
 ## 工作区原则
 
-- 长期维护项目都收敛到当前工作区（双机路径不同：本机 `/Users/liqiang/code/personal-system`，另一台 `/Users/qiang.lilq/personal-system`）下。
+- 长期维护项目都收敛到当前工作区（双机路径不同：`/Users/liqiang/code/personal-system` 与 `/Users/qiang.lilq/personal-system`）下。
 - 顶层 Git 只跟踪 workspace 治理材料、配套文档和图表源文件，不跟踪子项目源码。
 - 子项目独立 Git 跟踪，不使用 submodule。
 - 顶层 Git 不跟踪子项目源码目录、cache、SQLite、logs、`.env`、`node_modules`、`dist` 等运行态。
@@ -23,9 +23,10 @@
 更多状态见 [workspace.yaml](workspace.yaml)。
 建设进度见 [目标项目进度](docs/project-progress.md)。
 
-本机已安装v31，OS版本`c904f93`，App/API构建身份一致，九项隔离native UI smoke通过；
-已分四个本地提交，未推送。真实建议质量仍按原六样本1/3/2分别跟进；Agent两项既有
-提示改动保留、未纳入提交，完整增强提示验收依赖该工作区状态。
+当前实现基线（2026-12-11 核实）：五个仓库工作区干净，HEAD 与各自 `origin/master` 完全一致
+（顶层 `43f8249`、assets `c64c5e3`、OS `6453d60`、Agent `90c62fd`、tools `db50105`）。本机安装包
+0.1.0(1) 源码 `0fc40ee`，App 与内置 API 构建身份一致、`source_modified=false`，落后 OS HEAD 3 个
+提交。真实建议质量仍按原六样本 1/3/2 分别跟进；港股、ETF、基金季报复盘等新链路质量另行验收。
 
 ## 设计文档
 

@@ -15,7 +15,7 @@ projects:
     completion: usable
     long_term: true
     role: workspace governance repo for docs, rules, progress, migration records, and project registry
-    next: 已记录 2026-12-01 源码基线（OS 7bdebdb、Agent 9262438）与研究链路扩展；顶层仓 ahead 3 未推送；继续独立验证真实建议质量
+    next: 2026-12-11 核实五仓工作区干净且与 origin/master 一致；源码基线 OS 6453d60、Agent 90c62fd；本机安装包源码 0fc40ee（落后 OS HEAD 3 个提交）；继续独立验证真实建议质量
   - name: personal-assets
     path: personal-assets
     git: independent
@@ -24,7 +24,7 @@ projects:
     long_term: true
     role: durable source of truth for finance facts and broader personal assets
     primary_entry: Obsidian for broader knowledge; personal-os API for controlled finance, investment, memory, and skill writes
-    next: HEAD c64c5e3，本地 ahead 116；2026-11 剪藏文章与外观偏好已分两笔提交，未推送；保持唯一事实源，继续日常知识整理
+    next: HEAD c64c5e3，与 origin/master 一致；2026-11 剪藏文章与外观偏好已分两笔提交并推送；保持唯一事实源，继续日常知识整理
   - name: personal-os
     path: personal-os
     git: independent
@@ -33,7 +33,7 @@ projects:
     long_term: true
     role: finance and investment operating app and product/API entrypoint for the independent Agent
     scope: finance snapshots, manual-first method-driven stock/fund research, watchlists, fund pool, cache/status checks, Agent HTTP/SSE proxy; A-share/HK unified research, index ETF, fund quarterly review, judgment retrospective
-    next: HEAD 7bdebdb，引擎 v40、方法 18、建议 v6、校验 v9，本地 tracking 与 origin/master 一致；新链路真实建议质量与本机安装包版本另行核验，不做全应用 E2E 承诺
+    next: HEAD 6453d60（基线 7bdebdb + 2 个 docs 提交），引擎 v40、方法 18、建议 v6、校验 v9，与 origin/master 一致；本机安装包源码 0fc40ee、落后 3 个提交；新链路真实建议质量另行核验，不做全应用 E2E 承诺
   - name: personal-agent
     path: personal-agent
     git: independent
@@ -42,7 +42,7 @@ projects:
     long_term: true
     role: independent Python Agent Runtime and chat/tool service; HTTP/SSE for chat and OS-authorized subprocess transport for research synthesis
     scope: model/tool loop, Runtime operations, approvals, sessions, traces, Agent application workflows, MCP server connection management, and bounded research synthesis
-    next: HEAD 9262438，工作区干净；港股口径、发行人披露绑定、ETF 分栏与结构化行动选择已接入；RAG 可选能力未完整回归，真实建议质量待验收，所有 durable write 继续经过 personal-os
+    next: HEAD 90c62fd（基线 9262438 + 1 个 docs 提交），工作区干净、与 origin/master 一致；港股口径、发行人披露绑定、ETF 分栏与结构化行动选择已接入；RAG 可选能力未完整回归，真实建议质量待验收，所有 durable write 继续经过 personal-os
   - name: personal-tools
     path: personal-tools
     git: independent

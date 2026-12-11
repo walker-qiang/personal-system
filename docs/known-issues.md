@@ -2,7 +2,7 @@
 
 > 状态：当前工作区**已核实**的待办问题台账
 >
-> 最近更新：2026-12-01（本机 `/Users/qiang.lilq/personal-system`）；源码基线 OS `7bdebdb`、Agent `9262438`，引擎 v40、方法 18、建议 v6、校验 v9。KI-24 的 v31 本机安装记录见历史台账；真实建议质量仍未全部通过。
+> 最近更新：2026-12-11（本机 `/Users/qiang.lilq/personal-system`）；五仓 HEAD 与 `origin/master` 一致（顶层 `43f8249`、assets `c64c5e3`、OS `6453d60`、Agent `90c62fd`、tools `db50105`），引擎 v40、方法 18、建议 v6、校验 v9；本机安装包源码 `0fc40ee`，落后 OS HEAD 3 个提交。KI-24 的 v31 本机安装记录见历史台账；真实建议质量仍未全部通过。
 >
 > 2026-11-02 及更早的基线（OS `291f326`/`c904f93`、Agent `97e7165`/`71dc52c`）属于当时阶段语境，未重新核实的不自动视为现行结论。
 > KI-01～KI-19 与文末 [2026-10-22 验证记录](plans/2026-10-22-v3-stability-and-workspace-status.md)
@@ -50,6 +50,7 @@
 | KI-22 | 六样本真实建议的内容审查尚未全部通过 | [v28 验证边界](../personal-os/docs/research-gap-resolution.md#消费归档与验证)、[原内容审查](../personal-os/docs/plans/2026-10-31-valuation-coverage-and-advice-design.md)、[冻结问题基线](plans/2026-11-01-research-semantic-consistency-design.md)、[第三批金额输入设计](plans/2026-11-02-archived-current-cashflow-design.md)及[第四批公共能力验收](plans/2026-11-02-common-financial-evidence-design.md#实施与统一验收补记2026-11-02) | 技术成功、零模型回放及工程改进不能证明真实建议有用性全部达标 | 第四批 v31 通用reader、季度来源和非阻塞诊断完成统一零模型验收（原文192、Native67、Advice132/历史140、基本面119、架构16）；五个既有原文金额及受检估值保持，格力/五粮液缺币种、东航现金仍null。第四批零公开取数/模型/真实资产写入，未提交部署；本轮已补[两样本真实来源及隔离验证](plans/2026-11-02-financial-evidence-live-validation-design.md)，仍未调用模型或重发建议，内容审查保持一份通过、三份附条件、两份不通过。2026-11-30～12-01 的 A 股/港股统一研究、指数 ETF、基金季报复盘与个人判断回溯属新链路，未纳入本六样本验收范围，其建议质量另行核验 | `open` |
 | KI-23 | App 启动、刷新和自动重试隐式执行真实模型探针 | 原 `checkModelConnectivity` 在就绪检查后请求 `healthz?probe=true`，服务端调用真实模型；交付审阅发现 | 打开 App 或查看消息可能产生未预期模型用量 | 自动路径改为只读就绪检查；仅显式“测试模型连接”允许真实探针，UI 标注用量。交付版启动日志的模型探针与聊天/研究 POST 均为零，见[交付记录](plans/2026-11-01-research-readiness-and-runtime-consistency-design.md#提交安装与实际运行验收2026-11-01) | `fixed` |
 | KI-24 | 准备阶段失败的结构化诊断未进入用户视图 | 实施前形态见[前轮记录](plans/2026-11-02-financial-evidence-live-validation-design.md)，实现及首次工程验收见[实施记录](plans/2026-11-02-research-failure-diagnostics-design.md)，最终版本与实际UI见[本机交付](plans/2026-11-02-v31-local-delivery-design.md) | 用户需区分缺金额、口径冲突与能力不适用；资料限制不代表经营恶化 | typed快照、可选API与共用组件已随四个OS提交安装至clean `c904f93`，旧任务不回填、不解析LastError、不重放模型；9项实际隔离UI及最终Swift14兼容通过，列表长JSON在验收中发现后修复重装复验。未推送；不等同全应用E2E/真实dispatch失败，真实stack短暂启动边界见交付记录 | `fixed` |
+| KI-25 | 文档把已推送状态写成“未推送”，并把 OS/Agent 基线停在旧提交 | 2026-12-11 `git ls-remote origin master` 与本地 HEAD 逐仓一致（顶层 `43f8249`、assets `c64c5e3`、OS `6453d60`、Agent `90c62fd`、tools `db50105`），而 `workspace.yaml`、`project-progress.md` 仍写“ahead 3/116、未推送”；`personal-os/README.md` 与 `research-gap-resolution.md` 仍写 `research-method-driven-v34`，代码常量为 v40；本机安装包实际源码 `0fc40ee`（落后 3 个提交），文档原写“未重核” | 误判仓库与安装状态，可能导致重复推送、错误评估交付或按旧版本理解方法 | 已按实测更新顶层 README、`workspace.yaml`、`project-progress.md`、`personal-system-design.md`、`architecture-diagrams.md`、`docs/README.md`、本清单及 `personal-os`、`personal-agent` 相关 README/架构页；仅改文档，不改变代码、数据与验收结论 | `fixed` |
 
 
 ## 2026-10-22 验证与后续操作（历史记录）

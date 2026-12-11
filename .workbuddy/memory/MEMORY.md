@@ -48,6 +48,16 @@
   `rag` extra（torch / networkx / chromadb）不在缓存里，装不上。
 - `perl -e 'alarm N; exec @ARGV'` 给 `git fetch` 限时**无效**（exec 后 alarm 失效、会挂住），要限时用 `perl -e 'alarm N; system @ARGV'`。
 
+## 当前同步与安装状态（2026-12-11 核实）
+- 五仓（顶层 / assets / os / agent / tools）工作区干净，本地 HEAD 与 `origin/master` 完全一致
+  （`git ls-remote` 逐个核对）：`43f8249` / `c64c5e3` / `6453d60` / `90c62fd` / `db50105`。
+  文档里旧的“ahead 3 / ahead 116、未推送”已过期，不要再据此判断状态。
+- 本机 `/Applications/筋斗云.app` 为 0.1.0(1)，`JinDouYunSourceRevision=0fc40ee`，内置 API
+  `manifest.json` 同 revision、`source_modified=false`、go1.19.13；比 OS HEAD 落后 3 个提交
+  （`0fc40ee..6453d60`），安装于 2026-12-01 10:34。
+- `personal-os/var/research-core/**` 存有多份带源码副本的验收快照；统计代码量必须排除 `var/`
+  与 `.build/`（否则会得到 4181 个 Go 文件、约 110 万行的虚高值）。
+
 ## personal-assets vault 同步状态（2026-10-14 凌晨，必读）
 - 本机 vault 曾**落后远端 71 个提交**（远端 tip `c590a01`，本机停在 `dddb269` = 2026-09-27）。10-14 00:28 已取回 **70/71** 并 `git merge --ff-only` 把本地 HEAD 推进到 **`1c84e25`**（10-13 知识总纲）；10-10～10-13 的估值快照等已可用。
 - **只剩 `c590a01`**（下载的投资理财学习原文 + CHFP 资料清单，含 PDF，本批最大）在后台反复重试：

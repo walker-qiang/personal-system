@@ -18,6 +18,11 @@ Vault 的本地历史；`var/automation/reviews.sqlite` 与 `var/research-core/`
 持久化 Trace SQLite 与内存 Debug Trace 分开处理：前者如承载审计/恢复依据，需要保全。
 PID 和锁文件必须遵循所属进程及锁协议，不能在服务运行时直接删除。
 
+`var/research-core/**` 中保存了多轮验收的完整工作区快照，每份都含源码副本。按文件数或行数
+统计代码规模时会把这些快照算进来（2026-12-11 实测：直接统计为 4181 个 Go 文件、约 110 万行，
+排除 `var/` 与 `.build/` 后约 7.1 万行）。这些快照属于必须保全的验收证据，不能按“重复源码”
+判断删除；统计时应显式排除 `var/` 和 `.build/`。
+
 ## 现有保全工具及覆盖范围
 
 `personal-os/tools/research_core.py` 提供显式执行的盘点和备份工具，当前没有定时全量备份。
