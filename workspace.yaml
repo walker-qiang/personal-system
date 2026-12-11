@@ -73,7 +73,6 @@ top_level_tracked_areas:
   - .obsidian
   - .workbuddy
   - docs
-  - e2e-test-report
   - package.json
   - package-lock.json
   - README.md
