@@ -52,9 +52,13 @@
 - 五仓（顶层 / assets / os / agent / tools）工作区干净，本地 HEAD 与 `origin/master` 完全一致
   （`git ls-remote` 逐个核对）：`43f8249` / `c64c5e3` / `6453d60` / `90c62fd` / `db50105`。
   文档里旧的“ahead 3 / ahead 116、未推送”已过期，不要再据此判断状态。
-- 本机 `/Applications/筋斗云.app` 为 0.1.0(1)，`JinDouYunSourceRevision=0fc40ee`，内置 API
-  `manifest.json` 同 revision、`source_modified=false`、go1.19.13；比 OS HEAD 落后 3 个提交
-  （`0fc40ee..6453d60`），安装于 2026-12-01 10:34。
+- 本机 `/Applications/筋斗云.app` 为 0.1.0(1)，2026-12-11 按 OS `a8940c7` 重新构建；
+  `JinDouYunSourceRevision` 与内置 API `manifest.json` 同 revision、`source_modified=false`、go1.19.13。
+  工作区登记（`~/Library/Application Support/JinDouYun/workspace.json`）已指向实时
+  `personal-system/personal-os`；旧登记曾指向 `var/jindouyun-releases/` 下的发布快照。
+- 2026-12-11 清理 `var/jindouyun-releases/` 下 48 个历史发布快照（约 1.8G）和
+  `personal-os/apps/mac/build`（494M）。快照内的 `var/` 与 `.env` 原本就是软链到实时仓库，
+  清理不涉及运行态迁移；`apps/mac/.build` 保留为 SwiftPM 构建缓存。
 - `personal-os/var/research-core/**` 存有多份带源码副本的验收快照；统计代码量必须排除 `var/`
   与 `.build/`（否则会得到 4181 个 Go 文件、约 110 万行的虚高值）。
 

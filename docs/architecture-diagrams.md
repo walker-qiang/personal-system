@@ -4,7 +4,7 @@
 >
 > 基线日期：2026-08-31
 >
-> 运行拓扑校准：2026-12-11，正常服务由 App 托管；投研采用用户主动触发的方法驱动内核（源码基线 v40，OS `6453d60`、Agent `90c62fd`，均与 `origin/master` 一致；本机安装包源码 `0fc40ee`）。
+> 运行拓扑校准：2026-12-11，正常服务由 App 托管；投研采用用户主动触发的方法驱动内核（源码基线 v40，OS `6453d60`、Agent `90c62fd`，均与 `origin/master` 一致；本机安装包源码 `a8940c7`，2026-12-11 重装）。
 >
 > 范围：`personal-system`、`personal-assets`、`personal-os`、`personal-agent`、`personal-tools`
 
