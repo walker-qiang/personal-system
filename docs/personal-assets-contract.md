@@ -41,7 +41,7 @@ personal-assets/
     93-语言/
 
   30-项目/
-  31-技能/
+  31-AI技能/
   90-模板/
   91-附件/
   92-系统/
@@ -70,13 +70,13 @@ python3 92-系统/scripts/validate_vault_structure.py
 - `00-长乐道/` 不用 `草稿/`、`decisions/` 这类状态型目录；草稿状态通过 frontmatter 表达。
 - `13-财富/`：结构化财富 facts、资产、估值快照、修正/作废事实、投资政策和投研材料；交易事实能力保留但当前不启用。资产与 finance facts 由程序主导写入，人工只做校验和例外处理。
 - `13-财富/投研/`：承接标的研究、观察池、组合复盘和模板类投研产物，由 AI 和人工共同维护，但不等同于财富事实。标的级内容以 `标的/<target_id>/` 为权威聚合目录。
-- `31-技能/`：由人工定义、AI 协助迭代的可复用 workflow / skill。
+- `31-AI技能/`：由人工定义、AI 协助迭代的可复用 workflow / skill。
 - `91-附件/`：Vault 级附件；新附件默认按 `YYYY-MM/` 归档。
 - `90-模板/`：由人工定义、AI 协助整理的 Obsidian 和 AI 写作模板。
 
 ## 资料到知识 Skill
 
-后续 `31-技能/ingest-source-to-knowledge/` 应承接 `obsidian-wiki` 的 source-based ingest 经验，但使用本仓库的新边界：
+后续 `31-AI技能/ingest-source-to-knowledge/` 应承接 `obsidian-wiki` 的 source-based ingest 经验，但使用本仓库的新边界：
 
 1. 输入来自 `20-资料/**`，原始资料只读。
 2. 输出进入匹配的 `21-知识/<领域>/`；跨领域导航和实体分别进入 `90-地图/`、`91-实体/`。
@@ -181,7 +181,7 @@ python3 92-系统/scripts/validate_vault_structure.py
 |---|---|
 | `obsidian-wiki/raw/` | `personal-assets/20-资料/` |
 | `obsidian-wiki/wiki/` | `personal-assets/21-知识/` |
-| `obsidian-wiki/skills/` | `personal-assets/31-技能/` |
+| `obsidian-wiki/skills/` | `personal-assets/31-AI技能/` |
 | `obsidian-wiki/finance/exports/` | 迁移为 `personal-assets/13-财富/` facts |
 
 迁移不是机械搬运；以当前目录契约为准，必要时重新归类。

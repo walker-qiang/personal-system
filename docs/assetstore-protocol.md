@@ -149,7 +149,7 @@ Recommended initial operation types:
 | `finance.transaction.void` | Void an effective transaction | `13-财富/交易作废/**` |
 | `finance.target.update` | Update allocation targets | `13-财富/targets.yaml` |
 | `report.create` | Create analysis/report output | `30-项目/**`, `13-财富/报表/**` |
-| `skill.update` | Update reusable AI workflows | `31-技能/**` |
+| `skill.update` | Update reusable AI workflows | `31-AI技能/**` |
 | `vault.rule.update` | Update repository rules or schemas | `AGENTS.md`, `README.md`, `13-财富/模式/**` |
 
 Avoid generic "write file" operations in product surfaces. The operation type is the contract.
@@ -450,7 +450,7 @@ Initial cache types:
 | Cache | Built From | Used By |
 |---|---|---|
 | Finance SQLite | `13-财富/**` facts | macOS App/API responses, analytics, Agent tools |
-| Wiki full-text index | `21-知识/**`, `31-技能/**` | Search and retrieval |
+| Wiki full-text index | `21-知识/**`, `31-AI技能/**` | Search and retrieval |
 | Attachment metadata | `91-附件/**` | Capture/preview UI |
 | Optional vector index | curated `21-知识/` and `20-资料/` subsets | Semantic retrieval |
 
