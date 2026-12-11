@@ -24,7 +24,7 @@ projects:
     long_term: true
     role: durable source of truth for finance facts and broader personal assets
     primary_entry: Obsidian for broader knowledge; personal-os API for controlled finance, investment, memory, and skill writes
-    next: HEAD c64c5e3，与 origin/master 一致；2026-11 剪藏文章与外观偏好已分两笔提交并推送；保持唯一事实源，继续日常知识整理
+    next: 核实时分枝头 c64c5e3（之后仅追加文档提交：技能清单统一、交易策略 v1.3），与 origin/master 一致；财富策略定为不启用逐笔交易事实、持仓以快照为准；保持唯一事实源，继续日常知识整理
   - name: personal-os
     path: personal-os
     git: independent

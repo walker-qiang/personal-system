@@ -25,6 +25,12 @@ This keeps v1 aligned with real personal usage: periodic valuation remains the
 reliable source for current market value, while recorded transactions add the
 quantity and cost information needed for securities.
 
+> Current usage policy (2026-12-11): `personal-assets` does not enable per-trade
+> facts. Positions are snapshot-authoritative only; quantity, cost basis and
+> realized profit are not derived from transactions. Transaction fact types and
+> APIs remain as reserved capability, but `交易/` and `交易作废/` are not created
+> or populated.
+
 ## Fact Types
 
 ### Asset

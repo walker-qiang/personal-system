@@ -68,7 +68,7 @@ python3 92-系统/scripts/validate_vault_structure.py
 - `30-项目/` 可按 `README.md`、`过程记录/`、`交付物/`、`归档/` 组织阶段性产物。
 - `00-长乐道/`：人工主导的个人记录、复盘和长期轨迹；AI 默认不改写原文。
 - `00-长乐道/` 不用 `草稿/`、`decisions/` 这类状态型目录；草稿状态通过 frontmatter 表达。
-- `13-财富/`：结构化财富 facts、资产、估值快照、交易、修正/作废事实、投资政策和投研材料；资产与 finance facts 由程序主导写入，人工只做校验和例外处理。
+- `13-财富/`：结构化财富 facts、资产、估值快照、修正/作废事实、投资政策和投研材料；交易事实能力保留但当前不启用。资产与 finance facts 由程序主导写入，人工只做校验和例外处理。
 - `13-财富/投研/`：承接标的研究、观察池、组合复盘和模板类投研产物，由 AI 和人工共同维护，但不等同于财富事实。标的级内容以 `标的/<target_id>/` 为权威聚合目录。
 - `31-技能/`：由人工定义、AI 协助迭代的可复用 workflow / skill。
 - `91-附件/`：Vault 级附件；新附件默认按 `YYYY-MM/` 归档。
@@ -104,23 +104,22 @@ python3 92-系统/scripts/validate_vault_structure.py
   资产/          asset master data
   快照/YYYY/MM/  point-in-time asset values
   作废/YYYY/MM/  snapshot void facts
-  交易/YYYY/MM/  transaction and economic event facts
-  交易作废/YYYY/MM/ transaction void facts
+  交易/YYYY/MM/  保留能力，当前不启用（不创建、不录入）
+  交易作废/YYYY/MM/ 保留能力，当前不启用
   投研/          research, watchlists, reviews, and templates
   原始资料/      non-tabular sensitive finance source documents
   投资政策.md    personal investment policy
   targets.yaml   allocation targets
 ```
 
-当前持仓是混合派生视图，不直接手工维护：最新有效估值快照提供当前市值；
-基金、ETF、股票等数量型资产的数量、成本基础和已实现收益由有效交易事实
-聚合；现金和其他非数量型资产仍以快照为主。逐笔交易事实保存在
-`交易/`，用于解释资产变化、现金流和收益核算；组合判断和复盘写入
-`投研/`，数据摘要从估值快照和交易事实重算。
+当前持仓以最新有效估值快照为准，不直接手工维护；本 Vault 不启用逐笔交易
+事实，数量、成本基础和已实现收益不做交易聚合。`交易/` 与 `交易作废/`
+保留为未来能力，当前不创建、不录入。组合判断和复盘写入 `投研/`，数据
+摘要从估值快照重算。
 
 快照金额保存为非负原币金额；负债使用 `balance_side: liability`、
 `asset_type: personal-debt` 和 `allocation_bucket: liability`，其快照金额
-表示正的待还金额，由 holdings 汇总在净资产计算中扣除。快照和交易事实的
+表示正的待还金额，由 holdings 汇总在净资产计算中扣除。快照事实的
 `source.method` 必须存在；修正通过完整替代事实，作废通过独立 void fact
 表达。
 
