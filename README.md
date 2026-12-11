@@ -23,10 +23,11 @@
 更多状态见 [workspace.yaml](workspace.yaml)。
 建设进度见 [目标项目进度](docs/project-progress.md)。
 
-当前实现基线（2026-12-11 核实）：五个仓库工作区干净，HEAD 与各自 `origin/master` 完全一致
-（顶层 `43f8249`、assets `c64c5e3`、OS `6453d60`、Agent `90c62fd`、tools `db50105`）。本机安装包
-0.1.0(1) 源码 `0fc40ee`，App 与内置 API 构建身份一致、`source_modified=false`，落后 OS HEAD 3 个
-提交。真实建议质量仍按原六样本 1/3/2 分别跟进；港股、ETF、基金季报复盘等新链路质量另行验收。
+当前实现基线（2026-12-11 核实）：五个仓库工作区干净，与各自 `origin/master` 完全一致
+（核实时的分支头：顶层 `43f8249`、assets `c64c5e3`、OS `6453d60`、Agent `90c62fd`、tools `db50105`；
+本次仅追加文档同步提交，未改源码）。本机安装包 0.1.0(1) 源码 `0fc40ee`，App 与内置 API
+构建身份一致、`source_modified=false`，落后 OS 源码基线 3 个提交。真实建议质量仍按原六样本
+1/3/2 分别跟进；港股、ETF、基金季报复盘等新链路质量另行验收。
 
 ## 设计文档
 

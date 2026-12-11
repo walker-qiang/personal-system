@@ -2,7 +2,7 @@
 
 > 状态：当前工作区**已核实**的待办问题台账
 >
-> 最近更新：2026-12-11（本机 `/Users/qiang.lilq/personal-system`）；五仓 HEAD 与 `origin/master` 一致（顶层 `43f8249`、assets `c64c5e3`、OS `6453d60`、Agent `90c62fd`、tools `db50105`），引擎 v40、方法 18、建议 v6、校验 v9；本机安装包源码 `0fc40ee`，落后 OS HEAD 3 个提交。KI-24 的 v31 本机安装记录见历史台账；真实建议质量仍未全部通过。
+> 最近更新：2026-12-11（本机 `/Users/qiang.lilq/personal-system`）；五仓与 `origin/master` 一致（核实时分枝头：顶层 `43f8249`、assets `c64c5e3`、OS `6453d60`、Agent `90c62fd`、tools `db50105`，之后仅追加文档提交），引擎 v40、方法 18、建议 v6、校验 v9；本机安装包源码 `0fc40ee`，落后 OS 源码基线 3 个提交。KI-24 的 v31 本机安装记录见历史台账；真实建议质量仍未全部通过。
 >
 > 2026-11-02 及更早的基线（OS `291f326`/`c904f93`、Agent `97e7165`/`71dc52c`）属于当时阶段语境，未重新核实的不自动视为现行结论。
 > KI-01～KI-19 与文末 [2026-10-22 验证记录](plans/2026-10-22-v3-stability-and-workspace-status.md)
