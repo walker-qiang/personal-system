@@ -2,7 +2,7 @@
 
 本文档记录 personal-system 工作区（双机路径不同：`/Users/liqiang/code/personal-system` 与 `/Users/qiang.lilq/personal-system`）下长期目标项目的建设进度。
 
-> 最近核实：2026-12-11（本机 `/Users/qiang.lilq/personal-system`）。五个仓库工作区干净，与 `origin/master` 完全一致（`git ls-remote origin master` 逐个核对；核实时分枝头：顶层 `43f8249`、assets `c64c5e3`、OS `6453d60`、Agent `90c62fd`、tools `db50105`，之后仅追加文档提交）。源码基线：引擎 `research-method-driven-v40`、方法 `equity.company` v18、建议协议 `investment-advice-v6`、追加校验 `advice-validation-v9`。本机安装 App 0.1.0(1) 于 2026-12-11 由 OS `a8940c7` 重新构建安装，App 与内置 API 同 revision、`source_modified=false`，与源码基线一致。
+> 最近核实：2026-12-11（本机 `/Users/qiang.lilq/personal-system`）。五个仓库工作区干净，与 `origin/master` 完全一致（`git ls-remote origin master` 逐个核对；核实时分枝头：顶层 `43f8249`、assets `c64c5e3`、OS `6453d60`、Agent `90c62fd`、tools `db50105`，之后仅追加文档提交）。源码基线：引擎 `research-method-driven-v40`、方法 `equity.company` v18、建议协议 `investment-advice-v6`、追加校验 `advice-validation-v9`。本机安装 App 0.1.0(1) 于 2026-12-11 由 OS `a8940c7` 重新构建安装，App 与内置 API 同 revision、`source_modified=false`，代码等同源码基线（仅多 1 个 docs 提交）。
 > 上一轮 v31 交付（OS `c904f93`、九项隔离 native UI smoke）记录见下方历史段落；11-30～12-01 的港股统一研究、指数 ETF、基金季报复盘等新链路已落地源码，其真实建议质量未单独验收，六样本 1/3/2 结论不自动外推。
 > 第一批核实范围：当前源码、Git 元数据、Go 测试/vet、16 组隔离架构验收、65 项建议协议回归、Agent 37 项定向测试与 Xcode Release 构建；已分仓提交并安装 App，完成零模型轻量 UI/读接口验收；未推送远端，未调用真实模型。第二批结果另列于下方。
 > [2026-10-22 验证记录](plans/2026-10-22-v3-stability-and-workspace-status.md)仅描述当时机器、版本及测试，不证明当前 master 或安装包状态。

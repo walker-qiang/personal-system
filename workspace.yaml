@@ -15,7 +15,7 @@ projects:
     completion: usable
     long_term: true
     role: workspace governance repo for docs, rules, progress, migration records, and project registry
-    next: 2026-12-11 核实五仓工作区干净且与 origin/master 一致（核实时分枝头 43f8249 / c64c5e3 / 6453d60 / 90c62fd / db50105，之后仅追加文档提交）；源码基线 OS 6453d60、Agent 90c62fd；本机安装包已按 OS a8940c7 重建（与源码基线一致）；继续独立验证真实建议质量
+    next: 2026-12-11 核实五仓工作区干净且与 origin/master 一致（核实时分枝头 43f8249 / c64c5e3 / 6453d60 / 90c62fd / db50105，之后仅追加文档提交）；源码基线 OS 6453d60、Agent 90c62fd；本机安装包已按 OS a8940c7 重建（代码等同源码基线，仅多 1 个 docs 提交）；继续独立验证真实建议质量
   - name: personal-assets
     path: personal-assets
     git: independent
@@ -33,7 +33,7 @@ projects:
     long_term: true
     role: finance and investment operating app and product/API entrypoint for the independent Agent
     scope: finance snapshots, manual-first method-driven stock/fund research, watchlists, fund pool, cache/status checks, Agent HTTP/SSE proxy; A-share/HK unified research, index ETF, fund quarterly review, judgment retrospective
-    next: HEAD 6453d60（基线 7bdebdb + 2 个 docs 提交），引擎 v40、方法 18、建议 v6、校验 v9，与 origin/master 一致；本机安装包源码 a8940c7、与源码基线一致；新链路真实建议质量另行核验，不做全应用 E2E 承诺
+    next: 源码基线 6453d60（7bdebdb + 2 个 docs 提交），引擎 v40、方法 18、建议 v6、校验 v9，与 origin/master 一致；本机安装包源码 a8940c7（代码等同源码基线，仅多 1 个 docs 提交）；新链路真实建议质量另行核验，不做全应用 E2E 承诺
   - name: personal-agent
     path: personal-agent
     git: independent
@@ -42,7 +42,7 @@ projects:
     long_term: true
     role: independent Python Agent Runtime and chat/tool service; HTTP/SSE for chat and OS-authorized subprocess transport for research synthesis
     scope: model/tool loop, Runtime operations, approvals, sessions, traces, Agent application workflows, MCP server connection management, and bounded research synthesis
-    next: HEAD 90c62fd（基线 9262438 + 1 个 docs 提交），工作区干净、与 origin/master 一致；港股口径、发行人披露绑定、ETF 分栏与结构化行动选择已接入；RAG 可选能力未完整回归，真实建议质量待验收，所有 durable write 继续经过 personal-os
+    next: 源码基线 90c62fd（9262438 + 1 个 docs 提交），工作区干净、与 origin/master 一致；港股口径、发行人披露绑定、ETF 分栏与结构化行动选择已接入；RAG 可选能力未完整回归，真实建议质量待验收，所有 durable write 继续经过 personal-os
   - name: personal-tools
     path: personal-tools
     git: independent
